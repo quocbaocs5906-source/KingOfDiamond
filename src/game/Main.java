@@ -1,9 +1,10 @@
-package gui;
+package game;
 
 import java.util.Scanner;
 
 import java.util.Map;
 import java.util.HashMap;
+import strategy.*;
 
 public class Main {
     public static void main(String[] args) {

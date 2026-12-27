@@ -1,7 +1,8 @@
-package gui;
+package strategy;
 
 import java.util.List;
 import java.util.Random;
+import game.*;
 
 public class LevelKStrategy implements Strategy {
     private int level;

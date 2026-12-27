@@ -1,9 +1,10 @@
-package gui;
+package game;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import strategy.Strategy;
 
 public class Game {
     private List<Player> players;

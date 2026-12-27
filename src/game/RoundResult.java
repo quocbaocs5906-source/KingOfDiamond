@@ -1,7 +1,8 @@
-package gui;
+package game;
 
 import java.util.List;
 import java.util.Map;
+import strategy.Strategy;
 
 public class RoundResult {
     private int roundNumber;

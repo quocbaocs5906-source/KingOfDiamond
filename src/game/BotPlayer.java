@@ -1,7 +1,7 @@
-package gui;
+package game;
 
 import java.util.List;
-
+import strategy.Strategy;
 public class BotPlayer extends Player {
     private Strategy strategy;
 

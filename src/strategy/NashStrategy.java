@@ -1,6 +1,7 @@
-package gui;
+package strategy;
 
 import java.util.List;
+import game.*;
 
 public class NashStrategy implements Strategy {
 

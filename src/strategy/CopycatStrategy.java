@@ -1,7 +1,8 @@
-package gui;
+package strategy;
 
 import java.util.List;
 import java.util.Random;
+import game.*;
 
 public class CopycatStrategy implements Strategy {
     private Random random = new Random();

@@ -1,4 +1,5 @@
-package gui;
+package strategy;
+import game.*;
 
 import java.util.List;
 

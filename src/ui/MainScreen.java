@@ -7,14 +7,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package gui;
+package ui;
 
 /**
  *
  * @author ACER
  */
 public class MainScreen extends javax.swing.JFrame {
-    private gui.Game game;
+    private game.Game game;
     /**
      * Creates new form MainScreen
      */
@@ -24,10 +24,10 @@ public class MainScreen extends javax.swing.JFrame {
     // Constructor receives the four strategies from the menu
     public MainScreen(String bot1Type, String bot2Type, String bot3Type, String bot4Type) {
         initComponents();
-        game = new gui.Game();
+        game = new game.Game();
         
         // 1. Add the human player
-        game.addPlayer(new gui.HumanPlayer("You (Player)"));
+        game.addPlayer(new game.HumanPlayer("You (Player)"));
         
         // 2. Add four bots chosen in the menu
         nameBot1 = "Bot 1 (" + bot1Type + ")";
@@ -104,20 +104,22 @@ public class MainScreen extends javax.swing.JFrame {
         javax.swing.JMenuBar bar = new javax.swing.JMenuBar();
         bar.add(btnMenu);
         setJMenuBar(bar);
+        jLabel1.setText("Kings of Diamonds");
+        setTitle("King of Diamonds");
     }
 
     // Map a dropdown name to a strategy object
-    private gui.Strategy getStrategyFromName(String type) {
+    private strategy.Strategy getStrategyFromName(String type) {
         switch (type) {
-            case "Random": return new gui.RandomStrategy();
-            case "Adaptive": return new gui.AdaptiveStrategy();
-            case "Copycat": return new gui.CopycatStrategy();
-            case "Contrarian": return new gui.ContrarianStrategy();
-            case "Nash": return new gui.NashStrategy();
-            case "LevelK-1": return new gui.LevelKStrategy(1);
-            case "LevelK-2": return new gui.LevelKStrategy(2);
-            case "LevelK-3": return new gui.LevelKStrategy(3);
-            default: return new gui.RandomStrategy();
+            case "Random": return new strategy.RandomStrategy();
+            case "Adaptive": return new strategy.AdaptiveStrategy();
+            case "Copycat": return new strategy.CopycatStrategy();
+            case "Contrarian": return new strategy.ContrarianStrategy();
+            case "Nash": return new strategy.NashStrategy();
+            case "LevelK-1": return new strategy.LevelKStrategy(1);
+            case "LevelK-2": return new strategy.LevelKStrategy(2);
+            case "LevelK-3": return new strategy.LevelKStrategy(3);
+            default: return new strategy.RandomStrategy();
         }
     }
     
@@ -256,7 +258,7 @@ private void confirmExit() {
     try {
         // 2. Check whether the game is already over
         if (game.isGameOver()) {
-            gui.Player champion = game.getChampion();
+            game.Player champion = game.getChampion();
             String msg = (champion != null) ? "Game over! The champion is: " + champion.getName() : "Game over!";
             javax.swing.JOptionPane.showMessageDialog(this, msg, "Notice", javax.swing.JOptionPane.INFORMATION_MESSAGE);
             return;
@@ -275,7 +277,7 @@ private void confirmExit() {
         }
 
         // 5. Play the round
-        gui.RoundResult result = game.playRound(playerNumber); 
+        game.RoundResult result = game.playRound(playerNumber); 
 
         // 6. Write results to the log
         txtLog.append("═══════════════════════════════════════\n");
@@ -283,7 +285,7 @@ private void confirmExit() {
         txtLog.append("═══════════════════════════════════════\n");
         
         txtLog.append("Chosen numbers:\n");
-        for (java.util.Map.Entry<gui.Player, Integer> entry : result.getChosenNumbers().entrySet()) {
+        for (java.util.Map.Entry<game.Player, Integer> entry : result.getChosenNumbers().entrySet()) {
             txtLog.append("  + " + entry.getKey().getName() + " : " + entry.getValue() + "\n");
         }
         
@@ -299,7 +301,7 @@ private void confirmExit() {
                 // Runs after the 2-second screen closes
                 if (!result.getDeadPlayers().isEmpty()) {
                     txtLog.append("--- ELIMINATED ---:\n");
-                    for (gui.Player p : result.getDeadPlayers()) {
+                    for (game.Player p : result.getDeadPlayers()) {
                         txtLog.append("  [X] " + p.getName() + " has no lives left!\n");
                     }
                 }
@@ -310,7 +312,7 @@ private void confirmExit() {
 
                 // Is the human player still alive?
                 boolean isPlayerAlive = false;
-                for (gui.Player p : game.getAlivePlayers()) {
+                for (game.Player p : game.getAlivePlayers()) {
                     if (p.getName().equals("You (Player)")) {
                         isPlayerAlive = true;
                         break;
@@ -334,7 +336,7 @@ private void confirmExit() {
                                 return;
                             }
 
-                            gui.RoundResult autoResult = game.playRound(0);
+                            game.RoundResult autoResult = game.playRound(0);
                             
                             // Show damage screen during auto-play
                             showDamageTransition(autoResult, new Runnable() {
@@ -347,7 +349,7 @@ private void confirmExit() {
                                     txtLog.append("🏆 Round winner: " + (autoResult.getWinner() != null ? autoResult.getWinner().getName() : "No one (duplicate numbers)") + "\n");
 
                                     if (!autoResult.getDeadPlayers().isEmpty()) {
-                                        for (gui.Player p : autoResult.getDeadPlayers()) {
+                                        for (game.Player p : autoResult.getDeadPlayers()) {
                                             txtLog.append("[X] [OUT] " + p.getName() + " has no lives left!\n");
                                         }
                                     }
@@ -386,7 +388,7 @@ private void confirmExit() {
     }
     }
     // Freeze the main window and show the damage screen
-private void showDamageTransition(gui.RoundResult result, Runnable onTransitionEnd) {
+private void showDamageTransition(game.RoundResult result, Runnable onTransitionEnd) {
     // 1. Build the HTML table of messages
     StringBuilder loserMsg = new StringBuilder();
     loserMsg.append("<html><div style='text-align: center;'>");
@@ -398,7 +400,7 @@ private void showDamageTransition(gui.RoundResult result, Runnable onTransitionE
     if (result.getLosers().isEmpty()) {
         loserMsg.append("<tr><td style='white-space: nowrap;'><font color='#FFA500'>• No one lost a life!</font></td></tr>");
     } else {
-        for (gui.Player p : result.getLosers()) {
+        for (game.Player p : result.getLosers()) {
             // nowrap keeps each message on one line
             loserMsg.append("<tr><td style='padding-bottom: 8px; white-space: nowrap;'>")
                     .append("• ").append(p.getName())
@@ -413,7 +415,7 @@ private void showDamageTransition(gui.RoundResult result, Runnable onTransitionE
     this.setEnabled(false);
 
     // 3. Show the damage screen
-    gui.DamageScreen dmgScreen = new gui.DamageScreen(loserMsg.toString());
+    ui.DamageScreen dmgScreen = new ui.DamageScreen(loserMsg.toString());
     dmgScreen.setVisible(true);
 
     // 4. Close it after 2 seconds
@@ -442,7 +444,7 @@ private StringBuilder addComponentName(StringBuilder sb, String name) {
 private boolean gameOverShown = false;
 
 private void handleGameOver() {
-    gui.Player champion = game.getChampion();
+    game.Player champion = game.getChampion();
     if (gameOverShown) return;
     gameOverShown = true;
 
@@ -474,7 +476,7 @@ private void updateLabels() {
     String bot3Str = nameBot3 + " : [DEAD] [X]";
     String bot4Str = nameBot4 + " : [DEAD] [X]";
 
-    for (gui.Player p : game.getAlivePlayers()) {
+    for (game.Player p : game.getAlivePlayers()) {
         if (p.getName().equals("You (Player)")) {
             playerStr = "You (Player) : " + p.getLives() + " HP";
         } else if (p.getName().equals(nameBot1)) {
